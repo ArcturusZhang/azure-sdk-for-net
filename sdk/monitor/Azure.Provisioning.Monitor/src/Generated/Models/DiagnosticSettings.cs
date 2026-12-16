@@ -5,14 +5,12 @@
 
 #nullable disable
 
-using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> The diagnostic settings. </summary>
-    [Experimental("AZPROVISION001")]
     public partial class DiagnosticSettings : ProvisionableConstruct
     {
         private BicepValue<string> _storageAccountId;

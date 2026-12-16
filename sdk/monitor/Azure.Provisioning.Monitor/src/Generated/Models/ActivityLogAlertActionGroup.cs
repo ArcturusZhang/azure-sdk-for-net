@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -13,7 +12,6 @@ using Azure.Provisioning.Primitives;
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> A pointer to an Azure Action Group. </summary>
-    [Experimental("AZPROVISION001")]
     public partial class ActivityLogAlertActionGroup : ProvisionableConstruct
     {
         private BicepValue<ResourceIdentifier> _actionGroupId;

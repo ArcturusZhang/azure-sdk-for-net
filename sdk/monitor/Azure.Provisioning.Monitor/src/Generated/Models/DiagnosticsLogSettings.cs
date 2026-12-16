@@ -5,14 +5,12 @@
 
 #nullable disable
 
-using System.Diagnostics.CodeAnalysis;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> Part of MultiTenantDiagnosticSettings. Specifies the settings for a particular log. </summary>
-    [Experimental("AZPROVISION001")]
     public partial class DiagnosticsLogSettings : ProvisionableConstruct
     {
         private BicepValue<string> _category;

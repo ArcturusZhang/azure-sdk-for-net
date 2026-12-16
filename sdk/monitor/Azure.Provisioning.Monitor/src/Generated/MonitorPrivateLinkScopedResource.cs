@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -14,7 +13,6 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> A private link scoped resource. </summary>
-    [Experimental("AZPROVISION001")]
     public partial class MonitorPrivateLinkScopedResource : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
