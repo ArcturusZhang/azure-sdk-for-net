@@ -6,7 +6,6 @@
 #nullable disable
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -14,7 +13,6 @@ using Azure.Provisioning.Primitives;
 namespace Azure.Provisioning.Monitor
 {
     /// <summary> The Azure Automation Runbook notification receiver. </summary>
-    [Experimental("AZPROVISION001")]
     public partial class MonitorAutomationRunbookReceiver : ProvisionableConstruct
     {
         private BicepValue<ResourceIdentifier> _automationAccountId;
