@@ -245,6 +245,9 @@ Review the changed scope for these issues:
 5. Compatibility: use backward-compatible customizations for removed types or renamed/changed properties. `src/ApiCompatBaseline.txt` is acceptable only for provisioning-supported `[DataMember]` attribute removal suppressions; flag broad or unrelated suppressions.
 6. Tests and snippets: basic tests should use `#region Snippet:` blocks and `Trycep.Compare()`; live tests should reuse the same factory methods; README examples should reference snippet regions.
 7. Changelog: feature additions or compatibility fixes should be documented in `CHANGELOG.md`.
+8. Default resource versions: advancing a generated provisioning resource constructor's default `resourceVersion` to the latest version selected by the service specification is by design, not a behavioral-break finding. Callers that require a particular service-version behavior must pass an explicit `resourceVersion`.
+9. Prerelease test coverage: do not request new focused tests solely for newly generated APIs or a changed default `resourceVersion` in a prerelease `Azure.Provisioning.*` package. Add that coverage when preparing the first stable release. Existing tests must still compile and pass; bug fixes and hand-written behavior changes still require focused tests.
+10. Shared C# customizations: a C#-scoped `client.tsp` customization affects both provisioning and management SDKs generated from that TypeSpec project. Before requesting a provisioning rename, inspect the corresponding management library's GA surface. If the old name shipped GA there, use the corrected name in `client.tsp` and preserve the management GA name with a justified `[CodeGenType("<corrected-generated-name>")]` partial type.
 
 Treat issues that can cause incorrect Bicep, broken provisioning APIs, package layout failures, missing required generated support, or unsupported compatibility suppressions as blocking.
 

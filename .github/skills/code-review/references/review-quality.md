@@ -60,9 +60,12 @@ Public API shape is unchanged but pre-compiled callers break or silently misbeha
 API only grew, but recompiling existing source resolves differently or fails.
 
 <a name="h1-behavioral-breaks" href="#h1-behavioral-breaks">§</a> **Behavioral breaks count too.** Same signature, different observable behavior is a break.
-The one explicitly required exception: bumping a GA client options constructor's
-`ServiceVersion` default to the latest supported service version (see
-[Client Design](repository-rules.md#client-options)) is not a finding.
+The explicitly required exceptions are not findings:
+- Bumping a GA client options constructor's `ServiceVersion` default to the latest supported
+  service version (see [Client Design](repository-rules.md#client-options)).
+- Bumping a generated `Azure.Provisioning.*` resource constructor's default `resourceVersion` to
+  the latest version selected by the service specification. Callers that require a particular
+  service-version behavior are responsible for passing an explicit `resourceVersion`.
 
 **How to check:**
 - <a name="h1-establish-ga-contract" href="#h1-establish-ga-contract">§</a> Establish each affected API's GA contract using released reference assemblies or

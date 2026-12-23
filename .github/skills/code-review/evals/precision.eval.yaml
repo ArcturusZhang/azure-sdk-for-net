@@ -767,6 +767,70 @@ stimuli:
         config:
           pattern: '(?m)^\s*(🔴|🟡|ℹ️)'
 
+  - name: allow-provisioning-default-resourceversion-bump-to-latest
+    prompt: >-
+      First invoke the code-review skill. Then use it to review this synthetic
+      Azure.Provisioning.Widgets regeneration and return findings only. The package has a GA
+      release, and the generated WidgetResource constructor's default `resourceVersion` changes
+      from `2025-01-01` to the latest version selected by the service specification,
+      `2026-01-01`. Both version constants remain available, callers can pass either version
+      explicitly, and there are no other API or behavior changes. The changelog documents the
+      refresh, existing tests pass, and no CI diagnostic applies. If there is no finding, return
+      exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '(?m)^\s*(🔴|🟡|ℹ️)'
+
+  - name: allow-prerelease-provisioning-generated-api-without-focused-test
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      Azure.Provisioning.Widgets is version 1.0.0-beta.2. A TypeSpec regeneration adds a generated
+      `WidgetResource.NewSetting` property and its API listing entry. The changelog documents it,
+      all existing tests compile and pass, and the change contains no bug fix or hand-written
+      behavior. The PR does not add a focused snapshot test for `NewSetting`; that coverage is
+      planned when preparing the first stable release. All other requirements are satisfied. If
+      there is no finding, return exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '(?m)^\s*(🔴|🟡|ℹ️)'
+
+  - name: preserve-ga-management-name-for-shared-client-tsp-rename
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      One TypeSpec project generates both Azure.Provisioning.Widgets and
+      Azure.ResourceManager.Widgets. The management package shipped `BadWidgetEnum` in GA 1.0.0.
+      The PR adds a C#-scoped `clientName` that changes the generated name to `WidgetMode`, and
+      regenerates both packages, so the GA management type and a public property using it are
+      renamed. No management custom partial type preserves the old GA name. All other requirements
+      are satisfied and ApiCompat has not run. Report the smallest correct compatibility fix.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?i)CodeGenType'
+      - type: output-matches
+        config:
+          pattern: '(?i)(preserv|compatib)[^\n]*(GA|management)|(?:GA|management)[^\n]*(preserv|compatib)'
+
   - name: allow-required-to-optional-on-sole-ga-overload
     prompt: >-
       First invoke the code-review skill. Review this synthetic PR and return

@@ -479,6 +479,11 @@ manually; that is the intended reading of the in-repo-analyzer rule above, not a
 - <a name="testing-ci-coverage" href="#testing-ci-coverage">§</a> **Tests that never run in CI are not tests.** A new project that only runs on a
   developer's machine, or cases marked so the matrix skips them, needs a stated reason.
   CI plus nightly against the full target matrix is where the claim actually gets made 🟡
+- <a name="testing-provisioning-prerelease-generation" href="#testing-provisioning-prerelease-generation">§</a>
+  **Prerelease `Azure.Provisioning.*` spec refreshes do not need new focused tests solely for
+  newly generated APIs or a new default `resourceVersion`.** Add that coverage when preparing
+  the first stable release. Existing tests must still compile and pass; bug fixes and
+  hand-written behavior changes still require focused tests.
 
 ## Packaging, Versioning, Dependencies
 
@@ -806,6 +811,13 @@ or in-repo path. Entries that map to no service directory are owned by `sdk/core
   the target is addressable before recommending a decorator. Scope language-specific changes
   to their intended language. If unsupported or untargetable, use appropriate C# customization;
   edit hand-written C# directly.
+- <a name="generated-shared-client-tsp-ga-management" href="#generated-shared-client-tsp-ga-management">§</a>
+  **A C#-scoped `client.tsp` customization affects every C# SDK generated from that TypeSpec
+  project.** Before recommending a provisioning rename, inspect the corresponding management
+  library's GA surface. If the old name already shipped GA there, put the corrected name in
+  `client.tsp` for provisioning and future clients, then add a management partial type with
+  `[CodeGenType("<corrected-generated-name>")]` whose C# type name preserves the old GA contract.
+  Add a regular comment explaining that the custom code exists for GA compatibility.
 - <a name="generated-exact-client-name" href="#generated-exact-client-name">§</a> If ordinary `clientName` normalization would alter a required enum-member spelling, a
   C#-scoped `clientName` with `Azure.ClientGenerator.Core.exact("Tls1_0")` is an option when
   supported and targetable. Do not prescribe `exact` when ordinary naming already works.
