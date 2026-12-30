@@ -20,7 +20,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
         {
         }
 
-        /// <summary> Gets or sets the Name. </summary>
+        /// <summary> The SKU name. </summary>
         public BicepValue<string> Name
         {
             get

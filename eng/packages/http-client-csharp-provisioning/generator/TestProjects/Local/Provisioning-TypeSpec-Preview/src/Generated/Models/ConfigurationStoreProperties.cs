@@ -45,7 +45,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         {
         }
 
-        /// <summary> Gets the ProvisioningState. </summary>
+        /// <summary> The provisioning state of the configuration store. </summary>
         public BicepValue<ConfigurationStoreProvisioningState> ProvisioningState
         {
             get
@@ -55,7 +55,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets the CreatedOn. </summary>
+        /// <summary> The creation date of configuration store. </summary>
         public BicepValue<DateTimeOffset> CreatedOn
         {
             get
@@ -65,7 +65,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets the Endpoint. </summary>
+        /// <summary> The DNS endpoint where the configuration store API will be available. </summary>
         public BicepValue<string> Endpoint
         {
             get
@@ -75,7 +75,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the Sku. </summary>
+        /// <summary> The sku of the configuration store. </summary>
         internal ConfigurationStoreSku Sku
         {
             get
@@ -90,7 +90,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the SoftDeleteRetentionInDays. </summary>
+        /// <summary> Indicates whether the configuration store need to be recovered. </summary>
         public BicepValue<int> SoftDeleteRetentionInDays
         {
             get
@@ -105,7 +105,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the DisableLocalAuth. </summary>
+        /// <summary> Disables all authentication methods other than AAD authentication. </summary>
         public BicepValue<bool> DisableLocalAuth
         {
             get
@@ -120,7 +120,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the BackupPolicy. </summary>
+        /// <summary> The backup policy for the configuration store. </summary>
         public BackupPolicy BackupPolicy
         {
             get
@@ -135,7 +135,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the StringDiscriminatedBackupPolicy. </summary>
+        /// <summary> The string-discriminated backup policy for the configuration store. </summary>
         public StringDiscriminatedBackupPolicy StringDiscriminatedBackupPolicy
         {
             get
@@ -150,7 +150,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the PublicNetworkAccess. </summary>
+        /// <summary> Enables or disables public network access. </summary>
         public BicepValue<PublicNetworkAccess> PublicNetworkAccess
         {
             get
@@ -165,7 +165,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the SkuTier. </summary>
+        /// <summary> The SKU tier of the configuration store. </summary>
         public BicepValue<ConfigurationStoreSkuTier> SkuTier
         {
             get
@@ -180,7 +180,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the CreateMode. </summary>
+        /// <summary> The create mode for the configuration store. </summary>
         public BicepValue<ConfigurationStoreCreateMode> CreateMode
         {
             get
@@ -195,7 +195,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the LinkedResources. </summary>
+        /// <summary> The linked resources of the configuration store. </summary>
         public BicepList<SubResource> LinkedResources
         {
             get
@@ -210,7 +210,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the RetentionPeriod. </summary>
+        /// <summary> The amount of time configuration data should be retained. </summary>
         public BicepValue<TimeSpan> RetentionPeriod
         {
             get
@@ -225,7 +225,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the BinaryContent. </summary>
+        /// <summary> Byte-oriented content serialized as a base64 string. </summary>
         public BicepValue<BinaryData> BinaryContent
         {
             get
@@ -240,7 +240,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the UrlSafeBinaryContent. </summary>
+        /// <summary> Byte-oriented content serialized as a base64url string. </summary>
         public BicepValue<BinaryData> UrlSafeBinaryContent
         {
             get
@@ -255,7 +255,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the LastModified. </summary>
+        /// <summary> A date-time serialized using RFC 7231. </summary>
         public BicepValue<DateTimeOffset> LastModified
         {
             get
@@ -270,7 +270,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the AuditTimestamps. </summary>
+        /// <summary> Date-times serialized using RFC 3339. </summary>
         public BicepList<DateTimeOffset> AuditTimestamps
         {
             get
@@ -285,7 +285,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the ExpiresOn. </summary>
+        /// <summary> A date-time serialized as a Unix timestamp. </summary>
         public BicepValue<DateTimeOffset> ExpiresOn
         {
             get
@@ -300,7 +300,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the ActivationOn. </summary>
+        /// <summary> A calendar date without a time or timezone. </summary>
         public BicepValue<DateTimeOffset> ActivationOn
         {
             get
@@ -315,7 +315,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the ActivationTime. </summary>
+        /// <summary> A clock time without a date or timezone. </summary>
         public BicepValue<TimeSpan> ActivationTime
         {
             get
@@ -330,7 +330,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the RetryAfter. </summary>
+        /// <summary> A duration serialized as an integer number of seconds. </summary>
         public BicepValue<TimeSpan> RetryAfter
         {
             get
@@ -345,7 +345,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the PollingInterval. </summary>
+        /// <summary> A duration serialized as a floating-point number of milliseconds. </summary>
         public BicepValue<TimeSpan> PollingInterval
         {
             get
@@ -360,7 +360,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the EncodedInteger. </summary>
+        /// <summary> An integer serialized as a string. </summary>
         public BicepValue<long> EncodedInteger
         {
             get
@@ -375,7 +375,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the JsonMetadata. </summary>
+        /// <summary> Arbitrary JSON content that should keep JSON literal semantics. </summary>
         public BicepValue<BinaryData> JsonMetadata
         {
             get
@@ -390,7 +390,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the Name. </summary>
+        /// <summary> The name of the sku. </summary>
         public BicepValue<string> SkuName
         {
             get

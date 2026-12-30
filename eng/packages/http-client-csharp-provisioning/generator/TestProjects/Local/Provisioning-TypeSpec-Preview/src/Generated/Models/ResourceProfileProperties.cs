@@ -22,7 +22,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         {
         }
 
-        /// <summary> Gets the LatestRevision. </summary>
+        /// <summary> The latest revision resource returned with the profile. </summary>
         public ResourceProfileRevision LatestRevision
         {
             get
@@ -32,7 +32,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets the PreviousRevision. </summary>
+        /// <summary> The previous revision resource returned with the profile. </summary>
         public ResourceProfileRevision PreviousRevision
         {
             get
@@ -42,7 +42,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets the SpecializedProfile. </summary>
+        /// <summary> The specialized profile resource returned with the profile. </summary>
         public SpecializedResourceProfile SpecializedProfile
         {
             get
@@ -52,7 +52,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets the BaseDiscriminatedProfile. </summary>
+        /// <summary> The discriminated profile resource returned with the profile, typed as the discriminator base. </summary>
         public DiscriminatedResourceProfile BaseDiscriminatedProfile
         {
             get

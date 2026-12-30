@@ -20,7 +20,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
         {
         }
 
-        /// <summary> Gets the Description. </summary>
+        /// <summary> The revision description. </summary>
         public BicepValue<string> Description
         {
             get

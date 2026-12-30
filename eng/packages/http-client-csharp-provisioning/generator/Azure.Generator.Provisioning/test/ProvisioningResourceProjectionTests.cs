@@ -29,6 +29,62 @@ namespace Azure.Generator.Provisioning.Tests
             ProvisioningMockHelpers.LoadMockPlugin();
         }
 
+        [TestCase("Brief summary.", "Detailed source documentation.", "Detailed source documentation.", false)]
+        [TestCase("Summary without documentation.", "", "Summary without documentation.", false)]
+        [TestCase(null, "Use **enabled** for {name} when 60 < duration & duration < 300.",
+            "Use <b>enabled</b> for {name} when 60 &lt; duration &amp; duration &lt; 300.", false)]
+        [TestCase(null, "", "Gets or sets the Value.", false)]
+        [TestCase(null, "", "Gets the Value.", true)]
+        public void ModelPropertyDocumentationPreservesSourceAndFallback(
+            string? summary, string doc, string expected, bool isReadOnly)
+        {
+            var value = CreateProperty("Value", isReadOnly: isReadOnly, summary: summary, doc: doc);
+            var details = CreateModel("WidgetDetails", [value]);
+            var resource = CreateModel("Widget", [CreateProperty("Details", type: details)]);
+            var metadata = CreateMetadata(
+                resource,
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/widgets/{widgetName}",
+                "Microsoft.Test/widgets",
+                ResourceScope.ResourceGroup,
+                ["2024-01-01"],
+                methods: [CreateMethod(ResourceOperationKind.Create, ResourceScope.ResourceGroup)]);
+            ProvisioningMockHelpers.LoadMockPlugin(inputModels: () => [resource, details]);
+            CreateResourceProvider(metadata);
+            var provider = new ProvisioningModelProvider(details);
+
+            var property = provider.Properties.Single(property => property.Name == "Value");
+            string documentation = property.XmlDocs!.Summary!.ToDisplayString();
+
+            Assert.That(documentation, Does.Contain($"/// <summary> {expected} </summary>"));
+        }
+
+        [Test]
+        public void FlattenedResourcePropertyDocumentationPreservesInnerDescription()
+        {
+            var sku = CreateModel("WidgetSku", [CreateProperty("Name", doc: "The **SKU** name for {widget} & its replicas.")]);
+            var resource = CreateModel("Widget", [CreateProperty("Sku", type: sku)]);
+            var metadata = CreateMetadata(
+                resource,
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/widgets/{widgetName}",
+                "Microsoft.Test/widgets",
+                ResourceScope.ResourceGroup,
+                ["2024-01-01"],
+                methods: [CreateMethod(ResourceOperationKind.Create, ResourceScope.ResourceGroup)]);
+            var plugin = ProvisioningMockHelpers.LoadMockPlugin(inputModels: () => [resource, sku]);
+            typeof(ProvisioningGenerator).GetMethod("Configure", BindingFlags.Instance | BindingFlags.NonPublic)!
+                .Invoke(plugin.Object, null);
+            var provider = CreateResourceProvider(metadata);
+            var visitor = plugin.Object.Visitors.Single(visitor => visitor.GetType().Name == "FlattenPropertyVisitor");
+            typeof(LibraryVisitor).GetMethod("VisitTypeCore", BindingFlags.Instance | BindingFlags.NonPublic)!
+                .Invoke(visitor, [provider]);
+
+            var property = provider.Properties.Single(property => property.Name == "SkuName");
+            string documentation = property.XmlDocs!.Summary!.ToDisplayString();
+
+            Assert.That(documentation, Does.Contain(
+                "/// <summary> The <b>SKU</b> name for {widget} &amp; its replicas. </summary>"));
+        }
+
         [Test]
         public void ProjectionDeserializesEmitterMetadata()
         {
@@ -1411,11 +1467,11 @@ namespace Azure.Generator.Provisioning.Tests
                 readableScopes.Contains(ResourceScope.Extension) || writableScopes.Contains(ResourceScope.Extension));
         }
 
-        private static InputModelProperty CreateProperty(string name, bool isRequired = false, bool isReadOnly = false, bool isDiscriminator = false, InputType? type = null, string? serializedName = null)
+        private static InputModelProperty CreateProperty(string name, bool isRequired = false, bool isReadOnly = false, bool isDiscriminator = false, InputType? type = null, string? serializedName = null, string? summary = null, string? doc = null)
             => new(
                 name: name,
-                summary: null,
-                doc: $"Description for {name}",
+                summary: summary,
+                doc: doc ?? $"Description for {name}",
                 type: type ?? InputPrimitiveType.String,
                 isRequired: isRequired,
                 isReadOnly: isReadOnly,

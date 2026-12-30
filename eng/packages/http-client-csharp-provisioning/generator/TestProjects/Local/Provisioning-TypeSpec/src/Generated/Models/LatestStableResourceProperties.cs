@@ -20,7 +20,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
         {
         }
 
-        /// <summary> Gets or sets the Value. </summary>
+        /// <summary> A stable value. </summary>
         public BicepValue<string> Value
         {
             get

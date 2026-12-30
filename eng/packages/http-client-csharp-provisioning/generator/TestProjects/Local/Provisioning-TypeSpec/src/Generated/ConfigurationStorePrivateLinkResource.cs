@@ -28,7 +28,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
         {
         }
 
-        /// <summary> Gets the Id. </summary>
+        /// <summary> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </summary>
         public BicepValue<ResourceIdentifier> Id
         {
             get
@@ -38,7 +38,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
             }
         }
 
-        /// <summary> Gets or sets the Name. </summary>
+        /// <summary> The name of the resource. </summary>
         public BicepValue<string> Name
         {
             get
@@ -53,7 +53,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
             }
         }
 
-        /// <summary> Gets the SystemData. </summary>
+        /// <summary> Azure Resource Manager metadata containing createdBy and modifiedBy information. </summary>
         public SystemData SystemData
         {
             get
@@ -63,7 +63,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
             }
         }
 
-        /// <summary> Gets the Properties. </summary>
+        /// <summary> Resource properties. </summary>
         public ProvisioningTypeSpecPrivateLinkResourceProperties Properties
         {
             get

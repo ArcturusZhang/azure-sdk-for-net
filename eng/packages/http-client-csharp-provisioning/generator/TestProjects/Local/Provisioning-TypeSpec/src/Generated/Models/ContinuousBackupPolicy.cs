@@ -20,7 +20,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
             Kind.Assign(BackupPolicyKind.Continuous);
         }
 
-        /// <summary> Gets or sets the Tier. </summary>
+        /// <summary> The continuous backup tier. </summary>
         public BicepValue<string> Tier
         {
             get

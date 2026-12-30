@@ -23,7 +23,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
         {
         }
 
-        /// <summary> Gets or sets the Value. </summary>
+        /// <summary> The value of the item. </summary>
         public BicepValue<string> Value
         {
             get
@@ -38,7 +38,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
             }
         }
 
-        /// <summary> Gets or sets the ContentType. </summary>
+        /// <summary> The content type of the item. </summary>
         public BicepValue<string> ContentType
         {
             get
@@ -53,7 +53,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
             }
         }
 
-        /// <summary> Gets or sets the NullableValue. </summary>
+        /// <summary> Nullable value used to verify provisioning primitive wrapping. </summary>
         public BicepValue<string> NullableValue
         {
             get
@@ -68,7 +68,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
             }
         }
 
-        /// <summary> Gets or sets the Attributes. </summary>
+        /// <summary> The attributes of the item. </summary>
         public ItemAttributes Attributes
         {
             get

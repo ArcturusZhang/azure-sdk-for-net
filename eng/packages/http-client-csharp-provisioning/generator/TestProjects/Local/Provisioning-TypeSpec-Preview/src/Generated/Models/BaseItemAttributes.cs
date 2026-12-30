@@ -24,7 +24,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         {
         }
 
-        /// <summary> Gets or sets the Enabled. </summary>
+        /// <summary> Whether the item is enabled. </summary>
         public BicepValue<bool> Enabled
         {
             get
@@ -39,7 +39,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the DisplayName. </summary>
+        /// <summary> The optional name inherited by item attributes. </summary>
         public BicepValue<string> DisplayName
         {
             get
@@ -54,7 +54,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets the Created. </summary>
+        /// <summary> The creation date. </summary>
         public BicepValue<DateTimeOffset> Created
         {
             get
@@ -64,7 +64,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets the Updated. </summary>
+        /// <summary> The last updated date. </summary>
         public BicepValue<DateTimeOffset> Updated
         {
             get

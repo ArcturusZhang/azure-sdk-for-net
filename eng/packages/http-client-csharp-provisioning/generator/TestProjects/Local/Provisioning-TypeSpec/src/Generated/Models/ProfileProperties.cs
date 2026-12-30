@@ -21,7 +21,11 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
         {
         }
 
-        /// <summary> Gets or sets the Description. </summary>
+        /// <summary>
+        /// A scalar property that should land on the parent Profile resource
+        /// after flattening, and stay on `ProfileProperties` itself for the
+        /// standalone model.
+        /// </summary>
         public BicepValue<string> Description
         {
             get
@@ -36,7 +40,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
             }
         }
 
-        /// <summary> Gets or sets the Sku. </summary>
+        /// <summary> A SKU sub-property. </summary>
         internal ProfileSku Sku
         {
             get
@@ -51,7 +55,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
             }
         }
 
-        /// <summary> Gets or sets the Name. </summary>
+        /// <summary> The SKU name. </summary>
         public BicepValue<string> SkuName
         {
             get

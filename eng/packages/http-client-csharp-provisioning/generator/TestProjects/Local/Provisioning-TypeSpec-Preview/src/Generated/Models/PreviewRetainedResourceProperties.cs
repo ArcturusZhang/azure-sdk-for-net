@@ -20,7 +20,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         {
         }
 
-        /// <summary> Gets or sets the Value. </summary>
+        /// <summary> A retained value. </summary>
         public BicepValue<string> Value
         {
             get

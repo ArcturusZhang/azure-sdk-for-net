@@ -17,6 +17,13 @@ replacement for constructing an input object.
 See the [deployability and model-settability invariants](docs/resource-detection-design.md#deployability-is-not-model-settability)
 before changing constructor or setter generation.
 
+## Property documentation
+
+Provisioning properties preserve their source documentation, falling back to the
+source summary and then the standard getter/setter description when neither is
+provided. Documentation uses the shared generator's Markdown-to-XML conversion
+and XML escaping, including when properties are flattened.
+
 ## Architecture
 
 ```

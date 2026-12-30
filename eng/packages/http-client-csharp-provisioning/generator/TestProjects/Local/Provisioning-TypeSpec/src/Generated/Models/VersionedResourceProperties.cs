@@ -22,7 +22,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
         {
         }
 
-        /// <summary> Gets or sets the InitialStableProperty. </summary>
+        /// <summary> A property available in every API version. </summary>
         public BicepValue<string> InitialStableProperty
         {
             get
@@ -37,7 +37,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
             }
         }
 
-        /// <summary> Gets or sets the PreviewRetainedProperty. </summary>
+        /// <summary> A property introduced in preview and retained in the following stable API version. </summary>
         public BicepValue<string> PreviewRetainedProperty
         {
             get
@@ -52,7 +52,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
             }
         }
 
-        /// <summary> Gets or sets the LatestStableProperty. </summary>
+        /// <summary> A property introduced in the latest stable API version. </summary>
         public BicepValue<string> LatestStableProperty
         {
             get

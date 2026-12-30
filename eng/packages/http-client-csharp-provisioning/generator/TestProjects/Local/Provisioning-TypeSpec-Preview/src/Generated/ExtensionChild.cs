@@ -30,7 +30,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         {
         }
 
-        /// <summary> Gets the Id. </summary>
+        /// <summary> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </summary>
         public BicepValue<ResourceIdentifier> Id
         {
             get
@@ -40,7 +40,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the Name. </summary>
+        /// <summary> The name of the resource. </summary>
         public BicepValue<string> Name
         {
             get
@@ -55,7 +55,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets the SystemData. </summary>
+        /// <summary> Azure Resource Manager metadata containing createdBy and modifiedBy information. </summary>
         public SystemData SystemData
         {
             get
@@ -65,7 +65,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the Properties. </summary>
+        /// <summary> The resource-specific properties for this resource. </summary>
         internal ExtensionAssignmentProperties Properties
         {
             get
@@ -95,7 +95,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the DisplayName. </summary>
+        /// <summary> The display name of the assignment. </summary>
         public BicepValue<string> ExtensionAssignmentDisplayName
         {
             get

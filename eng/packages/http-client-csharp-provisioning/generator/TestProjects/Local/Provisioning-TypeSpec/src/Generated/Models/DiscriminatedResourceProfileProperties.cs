@@ -20,7 +20,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
         {
         }
 
-        /// <summary> Gets or sets the Description. </summary>
+        /// <summary> The profile description. </summary>
         public BicepValue<string> Description
         {
             get

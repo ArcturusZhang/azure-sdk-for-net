@@ -20,7 +20,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
             Kind.Assign(BackupPolicyKind.Periodic);
         }
 
-        /// <summary> Gets or sets the IntervalInHours. </summary>
+        /// <summary> The backup interval in hours. </summary>
         public BicepValue<int> IntervalInHours
         {
             get

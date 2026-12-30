@@ -20,7 +20,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         {
         }
 
-        /// <summary> Gets or sets the DisplayName. </summary>
+        /// <summary> The display name of the assignment. </summary>
         public BicepValue<string> DisplayName
         {
             get

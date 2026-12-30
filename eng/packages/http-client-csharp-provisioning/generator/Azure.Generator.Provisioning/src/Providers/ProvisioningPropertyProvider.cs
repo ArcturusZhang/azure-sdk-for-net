@@ -8,6 +8,7 @@ using Microsoft.TypeSpec.Generator.Input.Extensions;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
 using Microsoft.TypeSpec.Generator.Statements;
+using Microsoft.TypeSpec.Generator.Utilities;
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 
 namespace Azure.Generator.Provisioning.Providers
@@ -60,7 +61,7 @@ namespace Azure.Generator.Provisioning.Providers
             string? format,
             PropertyWireInformation? wireInfo)
             : base(
-                null,
+                DocHelpers.GetFormattableDescription(inputProperty.Summary, inputProperty.Doc),
                 MethodSignatureModifiers.Public,
                 type,
                 name,

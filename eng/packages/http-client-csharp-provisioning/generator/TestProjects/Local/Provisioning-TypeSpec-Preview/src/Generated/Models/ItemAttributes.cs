@@ -21,7 +21,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         {
         }
 
-        /// <summary> Gets or sets the Expires. </summary>
+        /// <summary> The expiry date. </summary>
         public BicepValue<DateTimeOffset> Expires
         {
             get
@@ -36,7 +36,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the DisplayName. </summary>
+        /// <summary> The required item attribute name. </summary>
         public new BicepValue<string> DisplayName
         {
             get

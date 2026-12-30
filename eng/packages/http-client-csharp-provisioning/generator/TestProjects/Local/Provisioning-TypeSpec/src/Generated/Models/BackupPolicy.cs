@@ -35,7 +35,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
             }
         }
 
-        /// <summary> Gets or sets the RetentionDays. </summary>
+        /// <summary> The retention period in days. </summary>
         public BicepValue<int> RetentionDays
         {
             get
@@ -50,7 +50,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
             }
         }
 
-        /// <summary> Gets or sets the IsEnabled. </summary>
+        /// <summary> Whether the backup policy is enabled. </summary>
         public BicepValue<bool> IsEnabled
         {
             get

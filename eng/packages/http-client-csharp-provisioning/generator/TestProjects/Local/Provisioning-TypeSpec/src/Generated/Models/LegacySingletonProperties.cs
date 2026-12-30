@@ -20,7 +20,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec
         {
         }
 
-        /// <summary> Gets or sets the Enabled. </summary>
+        /// <summary> Indicates whether the legacy singleton is enabled. </summary>
         public BicepValue<bool> Enabled
         {
             get

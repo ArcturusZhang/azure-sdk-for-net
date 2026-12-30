@@ -21,7 +21,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         {
         }
 
-        /// <summary> Gets or sets the Value. </summary>
+        /// <summary> The value of the key-value. </summary>
         public BicepValue<string> Value
         {
             get
@@ -36,7 +36,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the ContentType. </summary>
+        /// <summary> The content type of the key-value. </summary>
         public BicepValue<string> ContentType
         {
             get

@@ -22,7 +22,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         {
         }
 
-        /// <summary> Gets the GroupId. </summary>
+        /// <summary> The private link resource group id. </summary>
         public BicepValue<string> GroupId
         {
             get
@@ -32,7 +32,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets the RequiredMembers. </summary>
+        /// <summary> The private link resource required member names. </summary>
         public BicepList<string> RequiredMembers
         {
             get
@@ -42,7 +42,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets the RequiredZoneNames. </summary>
+        /// <summary> The private link resource private link DNS zone name. </summary>
         public BicepList<string> RequiredZoneNames
         {
             get

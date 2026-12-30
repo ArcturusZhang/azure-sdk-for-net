@@ -31,7 +31,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         {
         }
 
-        /// <summary> Gets the Id. </summary>
+        /// <summary> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </summary>
         public BicepValue<ResourceIdentifier> Id
         {
             get
@@ -41,7 +41,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the Name. </summary>
+        /// <summary> The name of the resource. </summary>
         public BicepValue<string> Name
         {
             get
@@ -56,7 +56,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets the SystemData. </summary>
+        /// <summary> Azure Resource Manager metadata containing createdBy and modifiedBy information. </summary>
         public SystemData SystemData
         {
             get
@@ -66,7 +66,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the Tags. </summary>
+        /// <summary> Resource tags. </summary>
         public BicepDictionary<string> Tags
         {
             get
@@ -81,7 +81,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the Location. </summary>
+        /// <summary> The geo-location where the resource lives. </summary>
         public BicepValue<AzureLocation> Location
         {
             get
@@ -96,7 +96,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the Properties. </summary>
+        /// <summary> The resource-specific properties for this resource. </summary>
         internal PreviewRetainedResourceProperties Properties
         {
             get
@@ -111,7 +111,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the Value. </summary>
+        /// <summary> A retained value. </summary>
         public BicepValue<string> PreviewRetainedResourceValue
         {
             get

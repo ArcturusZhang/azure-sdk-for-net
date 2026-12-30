@@ -31,7 +31,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         {
         }
 
-        /// <summary> Gets the Id. </summary>
+        /// <summary> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </summary>
         public BicepValue<ResourceIdentifier> Id
         {
             get
@@ -41,7 +41,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the Name. </summary>
+        /// <summary> The name of the resource. </summary>
         public BicepValue<string> Name
         {
             get
@@ -56,7 +56,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets the SystemData. </summary>
+        /// <summary> Azure Resource Manager metadata containing createdBy and modifiedBy information. </summary>
         public SystemData SystemData
         {
             get
@@ -66,7 +66,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the Properties. </summary>
+        /// <summary> The resource-specific properties for this resource. </summary>
         internal ItemProperties Properties
         {
             get
@@ -81,7 +81,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the Tags. </summary>
+        /// <summary> Tags assigned to the item. </summary>
         public BicepDictionary<string> Tags
         {
             get
@@ -111,7 +111,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the Value. </summary>
+        /// <summary> The value of the item. </summary>
         public BicepValue<string> Value
         {
             get
@@ -128,7 +128,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the ContentType. </summary>
+        /// <summary> The content type of the item. </summary>
         public BicepValue<string> ContentType
         {
             get
@@ -145,7 +145,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the NullableValue. </summary>
+        /// <summary> Nullable value used to verify provisioning primitive wrapping. </summary>
         public BicepValue<string> NullableValue
         {
             get
@@ -162,7 +162,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
-        /// <summary> Gets or sets the Attributes. </summary>
+        /// <summary> The attributes of the item. </summary>
         public ItemAttributes Attributes
         {
             get
